@@ -1,0 +1,2604 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kanishk Sharma - Compliance Leadership & Consulting</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary: #FFFFFF;
+            --secondary: #F5F7FA;
+            --accent: #1D4ED8;
+            --accent-light: #2563EB;
+            --text-primary: #1F2937;
+            --text-secondary: #4B5563;
+            --success: #059669;
+            --border: #E5E7EB;
+            --light-bg: #F9FAFB;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--text-primary);
+            background: #FFFFFF;
+            min-height: 100vh;
+            line-height: 1.6;
+        }
+
+        /* Navigation */
+        nav {
+            position: sticky;
+            top: 0;
+            background: #FFFFFF;
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid var(--border);
+            padding: 1rem 0;
+            z-index: 1000;
+            box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05);
+        }
+
+        nav .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        nav .logo {
+            font-size: 1.5rem;
+            font-weight: 700;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        nav ul {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s ease;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: var(--accent-light);
+        }
+
+        /* Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        /* Hero Section */
+        #hero {
+            min-height: 90vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding-top: 60px;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F9FAFB 100%);
+            position: relative;
+            overflow: hidden;
+            border-bottom: 1px solid var(--border);
+        }
+
+        #hero::before {
+            content: '';
+            position: absolute;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(59, 130, 246, 0.15) 0%, transparent 70%);
+            border-radius: 50%;
+            top: -100px;
+            right: -100px;
+            animation: float 6s ease-in-out infinite;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-30px); }
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            text-align: center;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .hero-content h1 {
+            font-size: 3.5rem;
+            font-weight: 800;
+            margin-bottom: 1rem;
+            line-height: 1.2;
+        }
+
+        .hero-content .tagline {
+            font-size: 1.3rem;
+            color: var(--text-secondary);
+            margin-bottom: 2rem;
+        }
+
+        .cta-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .btn {
+            padding: 0.75rem 2rem;
+            border-radius: 8px;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            color: white;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(59, 130, 246, 0.3);
+        }
+
+        .btn-secondary {
+            background: transparent;
+            border: 2px solid var(--accent);
+            color: var(--accent);
+        }
+
+        .btn-secondary:hover {
+            background: #EBF2FF;
+            transform: translateY(-2px);
+        }
+
+        /* Section Styling */
+        section {
+            padding: 6rem 0;
+            border-top: 1px solid var(--border);
+        }
+
+        section h2 {
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+
+        /* About Section */
+        #about .content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        #about .text h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent-light);
+        }
+
+        #about .text p {
+            margin-bottom: 1.5rem;
+            color: var(--text-secondary);
+            line-height: 1.8;
+        }
+
+        #about .highlights {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+
+        .highlight-box {
+            background: #EBF2FF;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .highlight-box:hover {
+            background: #EBF2FF;
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .highlight-box h4 {
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+            font-size: 1.1rem;
+        }
+
+        .highlight-box p {
+            font-size: 0.95rem;
+            color: var(--text-secondary);
+        }
+
+        /* Experience Section */
+        #experience {
+            background: #FFFFFF;
+            border-top: 1px solid #E5E7EB;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .experience-grid {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2.5rem;
+        }
+
+        .experience-card {
+            background: #F5F7FA;
+            border: 1px solid var(--border);
+            padding: 1.5rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--accent);
+        }
+
+        .experience-card:hover {
+            background: #EBF2FF;
+            transform: translateX(10px);
+            border-left-color: var(--accent-light);
+        }
+
+        .experience-card .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 0.75rem;
+        }
+
+        .experience-card h3 {
+            font-size: 1.1rem;
+            color: var(--accent-light);
+            margin-bottom: 0.25rem;
+        }
+
+        .experience-card .company {
+            color: var(--text-secondary);
+            font-weight: 500;
+            font-size: 0.9rem;
+        }
+
+        .experience-card .date {
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+            white-space: nowrap;
+            margin-left: 1rem;
+        }
+
+        .experience-card ul {
+            list-style: none;
+            margin-top: 0.75rem;
+        }
+
+        .experience-card li {
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+            padding-left: 1.25rem;
+            position: relative;
+            font-size: 0.9rem;
+            line-height: 1.5;
+        }
+
+        .experience-card li:before {
+            content: '▸';
+            position: absolute;
+            left: 0;
+            color: var(--accent);
+        }
+
+        /* Services Section */
+        #services {
+            background: #F9FAFB;
+            border-top: 1px solid #E5E7EB;
+            border-bottom: 1px solid #E5E7EB;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border: 1px solid #E5E7EB;
+            padding: 2.5rem 2rem;
+            border-radius: 14px;
+            transition: all 0.3s ease;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.06);
+        }
+
+        .service-card:hover {
+            background: white;
+            border-color: #1D4ED8;
+            transform: translateY(-12px);
+            box-shadow: 0 20px 45px rgba(29, 78, 216, 0.15);
+        }
+
+        .service-icon {
+            font-size: 2.8rem;
+            margin-bottom: 1.25rem;
+            line-height: 1;
+        }
+
+        .service-card h3 {
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+            color: #1D4ED8;
+            font-weight: 700;
+        }
+
+        .service-card p {
+            color: #4B5563;
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+
+        /* Competencies Section */
+
+        /* Contact Section */
+        #contact {
+            background: var(--light-bg);
+        }
+
+        .contact-wrapper {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 4rem;
+            align-items: center;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+        }
+
+        .contact-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: flex-start;
+        }
+
+        .contact-icon {
+            font-size: 1.8rem;
+            color: var(--accent);
+            min-width: 40px;
+        }
+
+        .contact-item h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent-light);
+        }
+
+        .contact-item p {
+            color: var(--text-secondary);
+        }
+
+        .contact-item a {
+            color: var(--accent-light);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .contact-item a:hover {
+            color: var(--accent);
+        }
+
+        .contact-form {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .form-group {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .form-group label {
+            margin-bottom: 0.5rem;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .form-group input,
+        .form-group textarea {
+            background: #F5F7FA;
+            border: 1px solid var(--border);
+            padding: 0.75rem 1rem;
+            border-radius: 6px;
+            color: var(--text-primary);
+            font-family: inherit;
+            transition: all 0.3s ease;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus {
+            outline: none;
+            background: #EBF2FF;
+            border-color: var(--accent);
+            box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.1);
+        }
+
+        .form-group textarea {
+            resize: vertical;
+            min-height: 120px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--secondary);
+            border-top: 1px solid var(--border);
+            padding: 2rem 0;
+            text-align: center;
+            color: var(--text-secondary);
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                gap: 1rem;
+            }
+
+            .hero-content h1 {
+                font-size: 2rem;
+            }
+
+            .hero-content .tagline {
+                font-size: 1rem;
+            }
+
+            #about .content,
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            #about .highlights {
+                grid-template-columns: 1fr;
+            }
+
+            section h2 {
+                font-size: 1.8rem;
+            }
+
+            .cta-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .btn {
+                width: 100%;
+                max-width: 300px;
+            }
+        }
+
+        /* Scroll animations */
+        .fade-in {
+            animation: fadeInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        .stagger {
+            animation-delay: 0.1s;
+        }
+
+        .stagger:nth-child(2) {
+            animation-delay: 0.2s;
+        }
+
+        .stagger:nth-child(3) {
+            animation-delay: 0.3s;
+        }
+
+        .stagger:nth-child(4) {
+            animation-delay: 0.4s;
+        }
+
+        .stagger:nth-child(5) {
+            animation-delay: 0.5s;
+        }
+
+        /* Why Compliance Matters Section */
+        #why-compliance {
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0F4F8 100%);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .compliance-wheel-container {
+            display: flex;
+            justify-content: center;
+            margin: 2rem 0 2rem 0;
+            position: relative;
+            background: transparent;
+            padding: 1rem 0;
+            border-radius: 0;
+        }
+
+        .compliance-cogs {
+            width: 100%;
+            max-width: 900px;
+            height: auto;
+            filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.08));
+        }
+
+        .cog-outer {
+            transition: all 0.3s ease;
+            opacity: 1;
+        }
+
+        .cog-outer:hover {
+            opacity: 1;
+            filter: drop-shadow(0 4px 12px rgba(0, 0, 0, 0.15));
+        }
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            text-align: center;
+            box-shadow: 0 10px 40px rgba(29, 78, 216, 0.25);
+        }
+
+        .pillar-center-content h3 {
+            font-size: 1.5rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.3;
+        }
+
+        @media (max-width: 1024px) {
+            .compliance-pillars-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .pillar-center-content {
+                width: 160px;
+                height: 160px;
+            }
+
+            .pillar-center-content h3 {
+                font-size: 1.2rem;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .compliance-pillars-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .pillar-box {
+                padding: 1.5rem;
+            }
+
+            .pillar-center {
+                position: static;
+                transform: none;
+                margin-bottom: 2rem;
+            }
+
+            .pillar-center-content {
+                margin: 0 auto;
+            }
+        }
+
+        .compliance-benefits {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+
+        .benefit-item {
+            background: #F5F7FA;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 8px;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .benefit-item:hover {
+            background: #EBF2FF;
+            border-color: var(--accent);
+            transform: translateY(-5px);
+        }
+
+        .benefit-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .benefit-item h4 {
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .benefit-item p {
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+        }
+
+        /* CPI and News Section */
+        #compliance-news {
+            background: var(--light-bg);
+        }
+
+        #compliance-news h3 {
+            font-size: 1.5rem;
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .news-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 3rem;
+        }
+
+        .cpi-section {
+            background: #F5F7FA;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        /* Map Section Styles */
+        .map-section {
+            margin-bottom: 2rem;
+        }
+
+        .map-section h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+            font-size: 1.3rem;
+        }
+
+        .world-map-container {
+            background: white;
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            margin-bottom: 2rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.05);
+        }
+
+        .map-instructions {
+            background: #EBF2FF;
+            border-left: 4px solid #1D4ED8;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 2rem;
+            color: #1D4ED8;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .countries-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .country-card {
+            background: white;
+            border: 2px solid #E5E7EB;
+            padding: 1.5rem 1rem;
+            border-radius: 10px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .country-card.tier-1 {
+            border-left: 6px solid #059669;
+            background: linear-gradient(135deg, #FFFFFF 0%, #F0FDF4 100%);
+        }
+
+        .country-card.tier-1:hover {
+            border-color: #059669;
+            background: linear-gradient(135deg, #F0FDF4 0%, #DCFCE7 100%);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(5, 150, 105, 0.15);
+        }
+
+        .country-card.tier-2 {
+            border-left: 6px solid #F59E0B;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FFFBEB 100%);
+        }
+
+        .country-card.tier-2:hover {
+            border-color: #F59E0B;
+            background: linear-gradient(135deg, #FFFBEB 0%, #FEF3C7 100%);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(245, 158, 11, 0.15);
+        }
+
+        .country-card.tier-3 {
+            border-left: 6px solid #DC2626;
+            background: linear-gradient(135deg, #FFFFFF 0%, #FEF2F2 100%);
+        }
+
+        .country-card.tier-3:hover {
+            border-color: #DC2626;
+            background: linear-gradient(135deg, #FEF2F2 0%, #FEE2E2 100%);
+            transform: translateY(-8px);
+            box-shadow: 0 12px 30px rgba(220, 38, 38, 0.15);
+        }
+
+        .country-flag {
+            font-size: 3rem;
+            margin-bottom: 0.75rem;
+            line-height: 1;
+        }
+
+        .country-name {
+            font-weight: 700;
+            color: #1F2937;
+            font-size: 0.95rem;
+            margin-bottom: 0.5rem;
+        }
+
+        .country-cpi {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1D4ED8;
+            margin-bottom: 0.4rem;
+        }
+
+        .country-level {
+            font-size: 0.8rem;
+            color: #4B5563;
+            font-weight: 600;
+        }
+
+        .country-trends {
+            background: #F9FAFB;
+            border: 2px solid var(--border);
+            border-radius: 12px;
+            padding: 2rem;
+            animation: slideDown 0.3s ease-out;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .trends-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+            padding-bottom: 1rem;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .trends-header h4 {
+            color: #1D4ED8;
+            font-size: 1.4rem;
+            margin: 0;
+        }
+
+        .trends-close {
+            font-size: 2rem;
+            cursor: pointer;
+            color: #4B5563;
+            transition: color 0.2s;
+            line-height: 1;
+        }
+
+        .trends-close:hover {
+            color: #1D4ED8;
+        }
+
+        .trends-content {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .trends-cpi, .trends-risk {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem;
+            background: white;
+            border-radius: 8px;
+            border-left: 4px solid #1D4ED8;
+        }
+
+        .trends-label {
+            font-weight: 700;
+            color: #1F2937;
+        }
+
+        .trends-value {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: #1D4ED8;
+        }
+
+        .trends-description {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 8px;
+            border: 1px solid var(--border);
+            color: #4B5563;
+            line-height: 1.7;
+        }
+
+        .trends-action {
+            text-align: center;
+            padding-top: 1rem;
+        }
+
+        .cpi-chart {
+            width: 100%;
+            margin: 1.5rem 0;
+        }
+
+        .cpi-controls {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .cpi-btn {
+            padding: 0.6rem 1.2rem;
+            border: 2px solid var(--border);
+            background: white;
+            color: var(--text-primary);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .cpi-btn:hover {
+            border-color: var(--accent);
+            color: var(--accent);
+        }
+
+        .cpi-btn.active {
+            background: var(--accent);
+            color: white;
+            border-color: var(--accent);
+        }
+
+        .cpi-view {
+            display: none;
+        }
+
+        .cpi-view.active {
+            display: block;
+            animation: fadeInUp 0.3s ease-out;
+        }
+
+        .cpi-chart svg {
+            width: 100%;
+            height: auto;
+            min-height: 400px;
+        }
+
+        .bar-item {
+            cursor: pointer;
+            transition: opacity 0.3s ease;
+        }
+
+        .bar-item:hover rect {
+            opacity: 1 !important;
+            filter: brightness(1.2);
+        }
+
+        .cpi-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+            box-shadow: 0 1px 3px rgba(0,0,0,0.1);
+            border-radius: 8px;
+            overflow: hidden;
+        }
+
+        .cpi-table thead {
+            background: var(--light-bg);
+            border-bottom: 2px solid var(--border);
+        }
+
+        .cpi-table th {
+            padding: 1rem;
+            text-align: left;
+            font-weight: 700;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .cpi-table td {
+            padding: 1rem;
+            border-bottom: 1px solid var(--border);
+            color: var(--text-secondary);
+        }
+
+        .cpi-table tbody tr {
+            transition: background-color 0.3s ease;
+        }
+
+        .cpi-table tbody tr:hover {
+            background-color: var(--light-bg);
+        }
+
+        .cpi-row-high td:first-child {
+            color: #059669;
+            font-weight: 600;
+        }
+
+        .cpi-row-medium td:first-child {
+            color: #1D4ED8;
+            font-weight: 600;
+        }
+
+        .cpi-row-low td:first-child {
+            color: #DC2626;
+            font-weight: 600;
+        }
+
+        .cpi-score {
+            font-weight: 700;
+            font-size: 1.1rem;
+            color: var(--accent);
+        }
+
+        .risk-badge {
+            display: inline-block;
+            padding: 0.4rem 0.8rem;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            text-align: center;
+        }
+
+        .risk-badge.low {
+            background: rgba(5, 150, 105, 0.2);
+            color: #059669;
+        }
+
+        .risk-badge.medium {
+            background: rgba(234, 88, 12, 0.2);
+            color: #EA580C;
+        }
+
+        .risk-badge.high {
+            background: rgba(220, 38, 38, 0.2);
+            color: #DC2626;
+        }
+
+        .bar-animate {
+            animation: barGrow 0.8s ease-out forwards;
+            opacity: 0;
+        }
+
+        @keyframes barGrow {
+            from {
+                height: 0;
+                opacity: 0;
+            }
+            to {
+                height: auto;
+                opacity: 1;
+            }
+        }
+
+        .news-articles {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        .news-item {
+            background: #F5F7FA;
+            border: 1px solid var(--border);
+            border-left: 4px solid var(--accent);
+            padding: 1.5rem;
+            border-radius: 8px;
+            transition: all 0.3s ease;
+        }
+
+        .news-item:hover {
+            background: #EBF2FF;
+            border-left-color: var(--accent-light);
+            transform: translateX(5px);
+        }
+
+        .news-tag {
+            display: inline-block;
+            padding: 0.35rem 0.75rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            margin-bottom: 0.75rem;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .news-tag.asia {
+            background: rgba(168, 85, 247, 0.2);
+            color: rgb(168, 85, 247);
+        }
+
+        .news-tag.global {
+            background: rgba(59, 130, 246, 0.2);
+            color: var(--accent);
+        }
+
+        .news-item h4 {
+            color: var(--accent-light);
+            margin-bottom: 0.75rem;
+            font-size: 1.1rem;
+        }
+
+        .news-item p {
+            color: var(--text-secondary);
+            margin-bottom: 0.75rem;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .news-date {
+            display: block;
+            color: var(--accent);
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* Responsive for News Grid */
+        @media (max-width: 1024px) {
+            .news-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .compliance-diagram {
+                max-width: 400px;
+            }
+
+            .compliance-benefits {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .compliance-benefits {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        /* Risk Assessment Section */
+        #risk-assessment {
+            background: #FFFFFF;
+        }
+
+        .assessment-wrapper {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 2rem;
+        }
+
+        .assessment-form {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            align-items: start;
+        }
+
+        .form-section {
+            background: #F5F7FA;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+        }
+
+        .form-section h3 {
+            color: var(--accent-light);
+            margin-bottom: 0.5rem;
+        }
+
+        .form-section > p {
+            margin-bottom: 1.5rem;
+        }
+
+        .question-group {
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .question-group:last-of-type {
+            border-bottom: none;
+        }
+
+        .question {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            cursor: pointer;
+            font-weight: 600;
+            color: var(--text-primary);
+        }
+
+        .q-number {
+            color: var(--accent);
+            font-weight: 700;
+            min-width: 20px;
+        }
+
+        .q-text {
+            flex: 1;
+        }
+
+        .options {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+            margin-top: 0.75rem;
+            margin-left: 2rem;
+        }
+
+        .options label {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            cursor: pointer;
+            color: var(--text-secondary);
+            font-weight: 400;
+            transition: color 0.3s ease;
+        }
+
+        .options label:hover {
+            color: var(--accent-light);
+        }
+
+        .options input[type="radio"] {
+            cursor: pointer;
+            width: 18px;
+            height: 18px;
+            accent-color: var(--accent);
+        }
+
+        .score-result {
+            animation: fadeInUp 0.6s ease-out;
+        }
+
+        .score-box {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.1) 0%, rgba(16, 185, 129, 0.1) 100%);
+            border: 2px solid var(--accent);
+            padding: 2.5rem;
+            border-radius: 12px;
+            text-align: center;
+            position: sticky;
+            top: 100px;
+        }
+
+        .score-box h3 {
+            color: var(--accent-light);
+            margin-bottom: 1.5rem;
+        }
+
+        .score-display {
+            display: flex;
+            align-items: baseline;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .score-number {
+            font-size: 4rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-light) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .score-label {
+            font-size: 1.5rem;
+            color: var(--text-secondary);
+            margin-left: 0.5rem;
+        }
+
+        .score-interpretation {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            padding: 1rem;
+            border-radius: 6px;
+            background: #EBF2FF;
+        }
+
+        .score-details {
+            text-align: left;
+            background: #F5F7FA;
+            padding: 1rem;
+            border-radius: 6px;
+            margin-bottom: 1rem;
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.7;
+        }
+
+        /* Resources Section */
+        #resources {
+            background: var(--light-bg);
+        }
+
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 3rem;
+        }
+
+        .resource-card {
+            background: #F5F7FA;
+            border: 1px solid var(--border);
+            padding: 2rem;
+            border-radius: 12px;
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .resource-card:hover {
+            background: #EBF2FF;
+            border-color: var(--accent);
+            transform: translateY(-8px);
+            box-shadow: 0 15px 40px rgba(59, 130, 246, 0.15);
+        }
+
+        .resource-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .resource-card h3 {
+            color: var(--accent-light);
+            margin-bottom: 0.75rem;
+            font-size: 1.2rem;
+        }
+
+        .resource-card p {
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+            flex: 1;
+            font-size: 0.95rem;
+            line-height: 1.6;
+        }
+
+        .resource-links {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+
+        .resource-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            padding: 0.5rem 0;
+        }
+
+        .resource-link:hover {
+            color: var(--accent-light);
+            transform: translateX(5px);
+        }
+
+        .resource-link::after {
+            content: '→';
+            transition: transform 0.3s ease;
+        }
+
+        .resource-link:hover::after {
+            transform: translateX(3px);
+        }
+
+        .resource-newsletter {
+            background: #EBF2FF;
+            border: 2px solid var(--border);
+            padding: 2.5rem;
+            border-radius: 12px;
+        }
+
+        .resource-newsletter input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        @media (max-width: 1024px) {
+            .assessment-form {
+                grid-template-columns: 1fr;
+            }
+
+            .score-box {
+                position: static;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .score-number {
+                font-size: 3rem;
+            }
+
+            .resource-newsletter {
+                flex-direction: column;
+            }
+
+            .resource-newsletter input,
+            .resource-newsletter button {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav>
+        <div class="container">
+            <div class="logo">KS Compliance</div>
+            <ul>
+                <li><a href="#hero">Home</a></li>
+                <li><a href="#why-compliance">Why Compliance</a></li>
+                <li><a href="#compliance-news">Insights</a></li>
+                <li><a href="#risk-assessment">Risk Score</a></li>
+                <li><a href="#resources">Resources</a></li>
+                <li><a href="#about">About</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <div class="hero-content">
+            <h1>Compliance Leadership<br>& Consulting</h1>
+            <p class="tagline">Compliance Practitioner • Not a Lawyer • Delivers Results<br>20+ years building data-led, AI-enabled compliance programmes across APAC</p>
+            <div class="cta-buttons">
+                <a href="#risk-assessment" class="btn btn-primary">Assess Your Risk</a>
+                <a href="#contact" class="btn btn-secondary">Get in Touch</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Why Compliance Matters Section -->
+    <section id="why-compliance">
+        <div class="container">
+            <h2>Why Compliance Matters</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.1rem;">
+                Effective compliance is the engine that drives trust, sustainability, and long-term business success
+            </p>
+            
+            <div class="compliance-wheel-container">
+                <svg viewBox="0 0 1000 700" xmlns="http://www.w3.org/2000/svg" class="compliance-cogs">
+                    <!-- Central circle - Compliance Excellence -->
+                    <circle cx="500" cy="350" r="75" fill="#1D4ED8" opacity="0.95"/>
+                    <text x="500" y="345" text-anchor="middle" font-size="18" font-weight="700" fill="white" letter-spacing="1">COMPLIANCE</text>
+                    <text x="500" y="370" text-anchor="middle" font-size="18" font-weight="700" fill="white" letter-spacing="1">EXCELLENCE</text>
+
+                    <!-- Top Circle - Standards & Procedures (Green) -->
+                    <circle cx="500" cy="110" r="55" fill="#10B981" opacity="0.9"/>
+                    <text x="500" y="103" text-anchor="middle" font-size="13" font-weight="700" fill="white">Standards &amp;</text>
+                    <text x="500" y="122" text-anchor="middle" font-size="13" font-weight="700" fill="white">Procedures</text>
+                    <line x1="500" y1="165" x2="500" y2="275" stroke="#10B981" stroke-width="2" opacity="0.4"/>
+
+                    <!-- Top-Right Circle - Leadership (Purple) -->
+                    <circle cx="750" cy="195" r="55" fill="#8B5CF6" opacity="0.9"/>
+                    <text x="750" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="white">Leadership &amp;</text>
+                    <text x="750" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="white">Culture</text>
+                    <line x1="720" y1="235" x2="620" y2="310" stroke="#8B5CF6" stroke-width="2" opacity="0.4"/>
+
+                    <!-- Right Circle - Training (Orange) -->
+                    <circle cx="860" cy="380" r="55" fill="#F97316" opacity="0.9"/>
+                    <text x="860" y="373" text-anchor="middle" font-size="13" font-weight="700" fill="white">Training &amp;</text>
+                    <text x="860" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="white">Education</text>
+                    <line x1="800" y1="415" x2="680" y2="390" stroke="#F97316" stroke-width="2" opacity="0.4"/>
+
+                    <!-- Bottom-Right Circle - Reporting (Red) -->
+                    <circle cx="750" cy="555" r="55" fill="#EF4444" opacity="0.9"/>
+                    <text x="750" y="548" text-anchor="middle" font-size="13" font-weight="700" fill="white">Reporting &amp;</text>
+                    <text x="750" y="567" text-anchor="middle" font-size="13" font-weight="700" fill="white">Investigation</text>
+                    <line x1="720" y1="500" x2="620" y2="405" stroke="#EF4444" stroke-width="2" opacity="0.4"/>
+
+                    <!-- Bottom Circle - Monitoring (Cyan) -->
+                    <circle cx="500" cy="620" r="55" fill="#06B6D4" opacity="0.9"/>
+                    <text x="500" y="613" text-anchor="middle" font-size="13" font-weight="700" fill="white">Monitoring &amp;</text>
+                    <text x="500" y="632" text-anchor="middle" font-size="13" font-weight="700" fill="white">Auditing</text>
+                    <line x1="500" y1="565" x2="500" y2="425" stroke="#06B6D4" stroke-width="2" opacity="0.4"/>
+
+                    <!-- Bottom-Left Circle - Enforcement (Pink) -->
+                    <circle cx="250" cy="555" r="55" fill="#EC4899" opacity="0.9"/>
+                    <text x="250" y="548" text-anchor="middle" font-size="13" font-weight="700" fill="white">Enforcement &amp;</text>
+                    <text x="250" y="567" text-anchor="middle" font-size="13" font-weight="700" fill="white">Consequences</text>
+                    <line x1="280" y1="500" x2="380" y2="405" stroke="#EC4899" stroke-width="2" opacity="0.4"/>
+
+                    <!-- Left Circle - Third-Party (Indigo) -->
+                    <circle cx="140" cy="380" r="55" fill="#6366F1" opacity="0.9"/>
+                    <text x="140" y="373" text-anchor="middle" font-size="13" font-weight="700" fill="white">Third-Party</text>
+                    <text x="140" y="392" text-anchor="middle" font-size="13" font-weight="700" fill="white">Due Diligence</text>
+                    <line x1="200" y1="415" x2="380" y2="390" stroke="#6366F1" stroke-width="2" opacity="0.4"/>
+
+                    <!-- Top-Left Circle - Corrective (Teal) -->
+                    <circle cx="250" cy="195" r="55" fill="#14B8A6" opacity="0.9"/>
+                    <text x="250" y="188" text-anchor="middle" font-size="13" font-weight="700" fill="white">Corrective</text>
+                    <text x="250" y="207" text-anchor="middle" font-size="13" font-weight="700" fill="white">Measures</text>
+                    <line x1="280" y1="235" x2="380" y2="310" stroke="#14B8A6" stroke-width="2" opacity="0.4"/>
+                </svg>
+            </div>
+
+            <div class="compliance-benefits">
+                <div class="benefit-item">
+                    <div class="benefit-icon">📊</div>
+                    <h4>Operational Excellence</h4>
+                    <p>Streamlined processes, reduced inefficiencies, and better resource allocation</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">⚖️</div>
+                    <h4>Legal Protection</h4>
+                    <p>Minimize legal exposure, penalties, and regulatory sanctions</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">💰</div>
+                    <h4>Cost Savings</h4>
+                    <p>Avoid costly fines, remediation, and business interruptions</p>
+                </div>
+                <div class="benefit-item">
+                    <div class="benefit-icon">🌟</div>
+                    <h4>Competitive Edge</h4>
+                    <p>Build customer confidence, attract talent, and improve market positioning</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CPI & Compliance News Section -->
+    <section id="compliance-news">
+        <div class="container">
+            <h2>Compliance Landscape: Key Insights</h2>
+            
+            <div class="news-grid">
+                <!-- Interactive World Map Section -->
+                <div class="map-section">
+                    <h3>Global CPI Trends - Interactive Map</h3>
+                    <p style="color: var(--text-secondary); margin-bottom: 1.5rem; font-size: 0.95rem;">
+                        Click on any country to view CPI score trends and compliance insights
+                    </p>
+                    
+                    <div class="world-map-container">
+                        <div class="map-instructions">
+                            👇 <strong>Click a country marker below to view compliance trends</strong>
+                        </div>
+
+                        <!-- Interactive Country Markers -->
+                        <div class="countries-grid">
+                            <div class="country-card tier-1" onclick="showCountryTrends('JAPAN')">
+                                <div class="country-flag">🇯🇵</div>
+                                <div class="country-name">Japan</div>
+                                <div class="country-cpi">CPI: 75</div>
+                                <div class="country-level">✓ Low Risk</div>
+                            </div>
+
+                            <div class="country-card tier-1" onclick="showCountryTrends('SINGAPORE')">
+                                <div class="country-flag">🇸🇬</div>
+                                <div class="country-name">Singapore</div>
+                                <div class="country-cpi">CPI: 66</div>
+                                <div class="country-level">✓ Low Risk</div>
+                            </div>
+
+                            <div class="country-card tier-1" onclick="showCountryTrends('SKOREA')">
+                                <div class="country-flag">🇰🇷</div>
+                                <div class="country-name">South Korea</div>
+                                <div class="country-cpi">CPI: 67</div>
+                                <div class="country-level">✓ Low Risk</div>
+                            </div>
+
+                            <div class="country-card tier-1" onclick="showCountryTrends('AUSTRALIA')">
+                                <div class="country-flag">🇦🇺</div>
+                                <div class="country-name">Australia</div>
+                                <div class="country-cpi">CPI: 73</div>
+                                <div class="country-level">✓ Low Risk</div>
+                            </div>
+
+                            <div class="country-card tier-2" onclick="showCountryTrends('CHINA')">
+                                <div class="country-flag">🇨🇳</div>
+                                <div class="country-name">China</div>
+                                <div class="country-cpi">CPI: 42</div>
+                                <div class="country-level">⚠ Medium Risk</div>
+                            </div>
+
+                            <div class="country-card tier-2" onclick="showCountryTrends('THAILAND')">
+                                <div class="country-flag">🇹🇭</div>
+                                <div class="country-name">Thailand</div>
+                                <div class="country-cpi">CPI: 42</div>
+                                <div class="country-level">⚠ Medium Risk</div>
+                            </div>
+
+                            <div class="country-card tier-3" onclick="showCountryTrends('INDIA')">
+                                <div class="country-flag">🇮🇳</div>
+                                <div class="country-name">India</div>
+                                <div class="country-cpi">CPI: 39</div>
+                                <div class="country-level">✕ High Risk</div>
+                            </div>
+
+                            <div class="country-card tier-3" onclick="showCountryTrends('INDONESIA')">
+                                <div class="country-flag">🇮🇩</div>
+                                <div class="country-name">Indonesia</div>
+                                <div class="country-cpi">CPI: 34</div>
+                                <div class="country-level">✕ High Risk</div>
+                            </div>
+
+                            <div class="country-card tier-1" onclick="showCountryTrends('USA')">
+                                <div class="country-flag">🇺🇸</div>
+                                <div class="country-name">USA</div>
+                                <div class="country-cpi">CPI: 76</div>
+                                <div class="country-level">✓ Low Risk</div>
+                            </div>
+
+                            <div class="country-card tier-1" onclick="showCountryTrends('UK')">
+                                <div class="country-flag">🇬🇧</div>
+                                <div class="country-name">United Kingdom</div>
+                                <div class="country-cpi">CPI: 78</div>
+                                <div class="country-level">✓ Low Risk</div>
+                            </div>
+
+                            <div class="country-card tier-1" onclick="showCountryTrends('GERMANY')">
+                                <div class="country-flag">🇩🇪</div>
+                                <div class="country-name">Germany</div>
+                                <div class="country-cpi">CPI: 78</div>
+                                <div class="country-level">✓ Low Risk</div>
+                            </div>
+
+                            <div class="country-card tier-3" onclick="showCountryTrends('BRAZIL')">
+                                <div class="country-flag">🇧🇷</div>
+                                <div class="country-name">Brazil</div>
+                                <div class="country-cpi">CPI: 38</div>
+                                <div class="country-level">✕ High Risk</div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Country Trends Panel -->
+                    <div class="country-trends" id="countryTrends" style="display: none;">
+                        <div class="trends-header">
+                            <h4 id="trendsCountry">Country Name</h4>
+                            <span class="trends-close" onclick="closeCountryTrends()">&times;</span>
+                        </div>
+                        <div class="trends-content">
+                            <div class="trends-cpi">
+                                <span class="trends-label">CPI Score:</span>
+                                <span class="trends-value" id="trendsCPI">--</span>
+                            </div>
+                            <div class="trends-risk">
+                                <span class="trends-label">Risk Level:</span>
+                                <span class="trends-value" id="trendsRisk">--</span>
+                            </div>
+                            <div class="trends-description" id="trendsDesc"></div>
+                            <div class="trends-action">
+                                <a href="#risk-assessment" class="btn btn-primary" style="font-size: 0.9rem; padding: 0.6rem 1.2rem;">Assess Your Risk</a>
+                            </div>
+                        </div>
+                </div>
+
+                <!-- Recent News Section -->
+                <div class="news-articles">
+                    <h3>Recent Compliance Issues & Regulations</h3>
+                    
+                    <div class="news-item fade-in stagger">
+                        <div class="news-tag asia">ASIA</div>
+                        <h4>China Tightens Data Protection Enforcement</h4>
+                        <p>Chinese regulators increased GDPR-equivalent compliance requirements for companies handling personal data, with significant penalties for non-compliance.</p>
+                        <span class="news-date">Recent Update</span>
+                    </div>
+
+                    <div class="news-item fade-in stagger">
+                        <div class="news-tag asia">ASIA</div>
+                        <h4>India's AML/KYC Framework Expansion</h4>
+                        <p>India's Financial Action Task Force compliance initiatives expanded, requiring stricter customer due diligence and beneficial ownership verification across sectors.</p>
+                        <span class="news-date">Recent Update</span>
+                    </div>
+
+                    <div class="news-item fade-in stagger">
+                        <div class="news-tag global">GLOBAL</div>
+                        <h4>UK Bribery Act Enforcement Surge</h4>
+                        <p>The UK Serious Fraud Office increased enforcement actions under the Bribery Act 2010, targeting multinational corporations with significant penalties and corporate convictions.</p>
+                        <span class="news-date">Recent Update</span>
+                    </div>
+
+                    <div class="news-item fade-in stagger">
+                        <div class="news-tag global">GLOBAL</div>
+                        <h4>FCPA Settlements Continue</h4>
+                        <p>Multiple multinational companies reached significant settlements with the US DOJ and SEC for FCPA violations, emphasizing increased scrutiny of international business practices.</p>
+                        <span class="news-date">Recent Update</span>
+                    </div>
+
+                    <div class="news-item fade-in stagger">
+                        <div class="news-tag asia">ASIA</div>
+                        <h4>Singapore Strengthens Environmental Compliance</h4>
+                        <p>Singapore introduced stricter ESG (Environmental, Social, Governance) reporting requirements for listed companies and enhanced sustainability disclosure standards.</p>
+                        <span class="news-date">Recent Update</span>
+                    </div>
+
+                    <div class="news-item fade-in stagger">
+                        <div class="news-tag global">GLOBAL</div>
+                        <h4>Supply Chain Due Diligence Laws</h4>
+                        <p>Germany's Supply Chain Due Diligence Act and similar legislation globally require companies to verify compliance throughout their supply chains or face penalties.</p>
+                        <span class="news-date">Recent Update</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about">
+        <div class="container">
+            <h2>About Me</h2>
+            <div class="content">
+                <div class="text">
+                    <h3>Senior Compliance, Risk & Governance Leader</h3>
+                    <p>
+                        With 20+ years of experience across technology, manufacturing, energy, and financial services, I bring a unique blend of strategic vision and hands-on execution. Currently Senior Director Ethics & Compliance APJ at Tech Data, with prior tenure as Regional Compliance Head at Bridgestone and Chief Compliance Officer at GE Power.
+                    </p>
+                    <p>
+                        I specialize in building data-led, AI-enabled compliance programmes that scale globally, while partnering with C-suite and Boards to embed ethics culture in business strategy. My expertise spans FCPA/UKBA, AML/KYC, investigations reportable to the US Government, M&A diligence, and post-merger integration.
+                    </p>
+                    <p>
+                        Recognized as an APAC regional expert across Singapore, China, ASEAN, Australia/NZ, and Japan, I have a proven track record of driving compliance transformation and building programmes from inception.
+                    </p>
+                </div>
+                <div class="highlights">
+                    <div class="highlight-box">
+                        <h4>🌍 Regional Reach</h4>
+                        <p>APAC expertise across Singapore, China, ASEAN, Australia/NZ, and Japan</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>🏢 Enterprise Scale</h4>
+                        <p>Experience with global organizations and multi-billion dollar initiatives</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>🤖 Technology-Driven</h4>
+                        <p>AI and Power BI enabled compliance analytics and monitoring</p>
+                    </div>
+                    <div class="highlight-box">
+                        <h4>🎓 Leadership</h4>
+                        <p>Selected for Bridgestone's Global Leadership Programme</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Experience Section -->
+    <section id="experience">
+        <div class="container">
+            <h2>Professional Experience</h2>
+            <div class="experience-grid">
+                <div class="experience-card fade-in stagger">
+                    <div class="header">
+                        <div>
+                            <h3>Senior Director, Ethics & Compliance, APJ</h3>
+                            <div class="company">Tech Data (TD SYNNEX) — Singapore</div>
+                        </div>
+                        <div class="date">Feb 2021 – Present</div>
+                    </div>
+                    <ul>
+                        <li>Designed and deployed enterprise-wide compliance analytics platform (Power BI) with AI-enabled real-time monitoring</li>
+                        <li>Led regional and global initiatives across AML/KYC, Gifts & Entertainment, and Multi-Tiered Transactions</li>
+                        <li>Conducted high-risk investigations reportable to US Government (DoJ & SEC)</li>
+                        <li>Served on three M&A deal teams and led post-merger compliance integration</li>
+                        <li>Chaired APJ Regional Compliance & Governance Committees</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card fade-in stagger">
+                    <div class="header">
+                        <div>
+                            <h3>Regional Compliance Head, China & APAC</h3>
+                            <div class="company">Bridgestone Asia Pacific — Singapore</div>
+                        </div>
+                        <div class="date">Jan 2019 – Jan 2021</div>
+                    </div>
+                    <ul>
+                        <li>Established Ethics & Compliance function from inception across China and APAC</li>
+                        <li>Authored ABC, Gifts & Entertainment, and Conflict of Interest policies</li>
+                        <li>Designed and deployed whistleblowing programme across manufacturing operations</li>
+                        <li>Led manufacturing-specific compliance initiatives</li>
+                        <li>Selected for Bridgestone's Global Leadership Programme</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card fade-in stagger">
+                    <div class="header">
+                        <div>
+                            <h3>Chief Compliance Officer, APAC</h3>
+                            <div class="company">General Electric — Power — Singapore</div>
+                        </div>
+                        <div class="date">Oct 2015 – Dec 2018</div>
+                    </div>
+                    <ul>
+                        <li>Led integration of Alstom (GE's largest acquisition globally at the time)</li>
+                        <li>Led multiple bribery & corruption investigations reportable to US Government</li>
+                        <li>Designed compliance frameworks for JVs, consortiums, and public-private partnerships</li>
+                        <li>Implemented monitoring of public procurement and third-party appointments</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card fade-in stagger">
+                    <div class="header">
+                        <div>
+                            <h3>Associate Auditor (Leadership Programme)</h3>
+                            <div class="company">General Electric — Corporate Audit Staff — New Delhi</div>
+                        </div>
+                        <div class="date">Aug 2011 – Nov 2013</div>
+                    </div>
+                    <ul>
+                        <li>Selected for GE's prestigious two-year Corporate Audit Staff leadership programme</li>
+                        <li>Conducted compliance & financial audits across industrial businesses in US, Japan, Singapore, Malaysia, and China</li>
+                        <li>Led joint venture governance reviews and investigations in China</li>
+                    </ul>
+                </div>
+
+                <div class="experience-card fade-in stagger">
+                    <div class="header">
+                        <div>
+                            <h3>Senior Consultant / Associate Consultant</h3>
+                            <div class="company">Ernst & Young — Risk & Business Advisory — New Delhi</div>
+                        </div>
+                        <div class="date">Jan 2006 – Jul 2011</div>
+                    </div>
+                    <ul>
+                        <li>Advised global clients on business and risk management strategies</li>
+                        <li>Designed Internal Audit and Enterprise Risk Management tools</li>
+                        <li>Led fraud assessment uncovering ~US$1M misappropriation</li>
+                        <li>Delivered ~10% SG&A reduction for cost transformation project</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section id="services">
+        <div class="container">
+            <h2>Consulting Services & Expertise</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1rem;">20+ years of specialized experience across compliance, risk, and governance in APAC and globally</p>
+            <div class="services-grid">
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">📚</div>
+                    <h3>Compliance Training & Awareness</h3>
+                    <p>Customized training programmes for all employee levels, including role-specific modules, annual refresher training, new hire onboarding, and measuring training effectiveness through assessments and certifications.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">⚖️</div>
+                    <h3>Anti-Bribery & Corruption</h3>
+                    <p>FCPA/UKBA compliance programme design, SOE engagement strategies, policy development, and investigation support including matters reportable to US Government authorities.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">🔍</div>
+                    <h3>AML/KYC & Due Diligence</h3>
+                    <p>Comprehensive customer onboarding, enhanced due diligence, third-party and distributor screening, sanctions compliance, and financial crime prevention strategies.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">🏗️</div>
+                    <h3>Compliance Programme Building</h3>
+                    <p>Design and implementation of enterprise-wide ethics & compliance programmes from inception, including policy frameworks, training, monitoring, and reporting systems.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">🤝</div>
+                    <h3>Investigations & Remediation</h3>
+                    <p>High-risk and sensitive investigations with government reporting obligations, root cause analysis, remediation strategies, and internal controls enhancement.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">📊</div>
+                    <h3>Compliance Analytics & Technology</h3>
+                    <p>AI-enabled monitoring platforms, Power BI dashboards, real-time risk flagging, transaction analytics, and data-driven compliance decision-making.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">🔄</div>
+                    <h3>M&A Diligence & Integration</h3>
+                    <p>Pre-acquisition compliance due diligence, integration planning, post-merger compliance roadmaps, and cultural alignment strategies for ethics & compliance.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">🗣️</div>
+                    <h3>Speak-Up & Whistleblowing</h3>
+                    <p>Design and deployment of open reporting and whistleblowing programmes, platform selection and vendor management, investigation protocols, and reporting mechanisms.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">👔</div>
+                    <h3>Governance & Board Support</h3>
+                    <p>Risk, Audit & Governance Committee support, regulatory engagement with DoJ/SEC, board-level presentations, and C-suite partnership on compliance strategy.</p>
+                </div>
+
+                <div class="service-card fade-in stagger">
+                    <div class="service-icon">🌐</div>
+                    <h3>Multi-Country Compliance</h3>
+                    <p>Regional programme design and execution across APAC, managing jurisdictional requirements, multi-country team leadership, and cross-border compliance challenges.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+
+    <!-- Risk Scoring Assessment Section -->
+    <section id="risk-assessment">
+        <div class="container">
+            <h2>Calculate My Compliance Score</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.1rem;">
+                Evaluate your organization's anti-bribery and corruption (ABC) programme maturity and risk exposure
+            </p>
+
+            <div class="assessment-wrapper">
+                <div class="assessment-form">
+                    <div class="form-section">
+                        <h3>Compliance Program Assessment</h3>
+                        <p style="color: var(--text-secondary); margin-bottom: 2rem;">Evaluate your organization's compliance maturity against industry best practices and regulatory standards. Answer 9 key questions to get your assessment score:</p>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">1.</span>
+                                <span class="q-text">Standards and Procedures - Do you have clear written policies addressing criminal risks?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q1" value="3" id="q1_yes"> <label for="q1_yes">Yes, comprehensive policies regularly reviewed and updated</label>
+                                <input type="radio" name="q1" value="2" id="q1_partial"> <label for="q1_partial">Partially - some gaps in coverage</label>
+                                <input type="radio" name="q1" value="0" id="q1_no"> <label for="q1_no">No formal documented policies</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">2.</span>
+                                <span class="q-text">Leadership and Culture - Does the Board and C-suite demonstrate commitment to compliance?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q2" value="3" id="q2_strong"> <label for="q2_strong">Strong - Board oversight, tone at top, resources allocated</label>
+                                <input type="radio" name="q2" value="2" id="q2_moderate"> <label for="q2_moderate">Moderate - some commitment, inconsistent messaging</label>
+                                <input type="radio" name="q2" value="0" id="q2_weak"> <label for="q2_weak">Weak or non-existent leadership commitment</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">3.</span>
+                                <span class="q-text">Training and Education - How often do you conduct compliance training?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q3" value="3" id="q3_annual"> <label for="q3_annual">Annual + role-specific training with testing/certification</label>
+                                <input type="radio" name="q3" value="2" id="q3_periodic"> <label for="q3_periodic">Ad-hoc training, inconsistent participation tracking</label>
+                                <input type="radio" name="q3" value="0" id="q3_none"> <label for="q3_none">No formal compliance training programme</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">4.</span>
+                                <span class="q-text">Reporting and Investigation - Do you have confidential channels for reporting misconduct?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q4" value="3" id="q4_robust"> <label for="q4_robust">Robust - multiple channels, third-party hotline, investigation protocols</label>
+                                <input type="radio" name="q4" value="2" id="q4_basic"> <label for="q4_basic">Basic mechanism, limited investigation process</label>
+                                <input type="radio" name="q4" value="0" id="q4_absent"> <label for="q4_absent">No formal reporting or investigation mechanism</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">5.</span>
+                                <span class="q-text">Auditability and Monitoring - Do you have systems to monitor and audit compliance?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q5" value="3" id="q5_proactive"> <label for="q5_proactive">Proactive - analytics, audits, testing, data-driven monitoring</label>
+                                <input type="radio" name="q5" value="2" id="q5_reactive"> <label for="q5_reactive">Reactive - annual audits, limited real-time monitoring</label>
+                                <input type="radio" name="q5" value="0" id="q5_absent"> <label for="q5_absent">No systematic monitoring or auditing</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">6.</span>
+                                <span class="q-text">Enforcement and Consequences - How do you enforce the code of conduct?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q6" value="3" id="q6_consistent"> <label for="q6_consistent">Consistent - discipline applied fairly, documented consequences</label>
+                                <input type="radio" name="q6" value="2" id="q6_inconsistent"> <label for="q6_inconsistent">Inconsistent enforcement, selective discipline</label>
+                                <input type="radio" name="q6" value="0" id="q6_none"> <label for="q6_none">No enforcement or consequences for violations</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">7.</span>
+                                <span class="q-text">Third-Party Management - Do you conduct due diligence on agents, distributors, and partners?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q7" value="3" id="q7_comprehensive"> <label for="q7_comprehensive">Comprehensive - pre-engagement due diligence and ongoing monitoring</label>
+                                <input type="radio" name="q7" value="2" id="q7_basic_third"> <label for="q7_basic_third">Basic screening, limited ongoing monitoring</label>
+                                <input type="radio" name="q7" value="0" id="q7_no_third"> <label for="q7_no_third">No third-party due diligence process</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">8.</span>
+                                <span class="q-text">Corrective Measures - When violations are discovered, are remedial actions taken?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q8" value="3" id="q8_robust_remedial"> <label for="q8_robust_remedial">Yes - root cause analysis, corrective actions, ongoing improvements</label>
+                                <input type="radio" name="q8" value="2" id="q8_basic_remedial"> <label for="q8_basic_remedial">Reactive remediation, limited systemic improvements</label>
+                                <input type="radio" name="q8" value="0" id="q8_no_remedial"> <label for="q8_no_remedial">No systematic corrective action process</label>
+                            </div>
+                        </div>
+
+                        <div class="question-group">
+                            <label class="question">
+                                <span class="q-number">9.</span>
+                                <span class="q-text">Compliance Officer Authority - Does your Chief Compliance Officer have independence and resources?</span>
+                            </label>
+                            <div class="options">
+                                <input type="radio" name="q9" value="3" id="q9_independent"> <label for="q9_independent">Yes - reports to Board/Audit Committee, independent authority, adequate budget</label>
+                                <input type="radio" name="q9" value="2" id="q9_limited"> <label for="q9_limited">Limited independence, reports to General Counsel or CFO</label>
+                                <input type="radio" name="q9" value="0" id="q9_absent"> <label for="q9_absent">No dedicated compliance officer or function</label>
+                            </div>
+                        </div>
+
+                        <button class="btn btn-primary" onclick="calculateScore()" style="width: 100%; margin-top: 2rem; padding: 1rem;">Calculate My Compliance Score</button>
+                    </div>
+
+                    <div class="score-result" id="scoreResult" style="display: none;">
+                        <div class="score-box">
+                            <h3>Your Compliance Program Assessment</h3>
+                            <p style="color: var(--text-secondary); font-size: 0.9rem; margin-bottom: 1rem;">Based on industry best practices and regulatory standards</p>
+                            <div class="score-display">
+                                <div class="score-number" id="scoreNumber">0</div>
+                                <div class="score-label">/27</div>
+                            </div>
+                            <div class="score-interpretation" id="scoreInterpretation"></div>
+                            <div class="score-details" id="scoreDetails"></div>
+                            <a href="#contact" class="btn btn-primary" style="width: 100%; margin-top: 1.5rem; text-align: center;">Discuss Your Score</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Resources Section -->
+    <section id="resources">
+        <div class="container">
+            <h2>Compliance Resources & Updates</h2>
+            <p style="text-align: center; color: var(--text-secondary); margin-bottom: 3rem; font-size: 1.1rem;">
+                Stay informed with curated compliance reports, enforcement actions, and regulatory updates
+            </p>
+
+            <div class="resources-grid">
+                <!-- CPI Reports -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">📊</div>
+                    <h3>Corruption Perception Index Reports</h3>
+                    <p>Transparency International's annual CPI reports measuring perceived corruption across 180+ countries, essential for risk assessment in operating jurisdictions.</p>
+                    <div class="resource-links">
+                        <a href="https://www.transparency.org/en/cpi/2024" target="_blank" class="resource-link">2024 CPI Report</a>
+                        <a href="https://www.transparency.org/en/cpi" target="_blank" class="resource-link">CPI Database</a>
+                        <a href="https://www.transparency.org/en/news" target="_blank" class="resource-link">TI Updates</a>
+                    </div>
+                </div>
+
+                <!-- DOJ Enforcement -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">⚖️</div>
+                    <h3>DOJ FCPA Enforcement Actions</h3>
+                    <p>Official US Department of Justice resource tracking FCPA enforcement actions, settlements, and guidance. Critical for understanding regulatory trends and penalties.</p>
+                    <div class="resource-links">
+                        <a href="https://www.justice.gov/criminal-fraud/foreign-corrupt-practices-act" target="_blank" class="resource-link">DOJ FCPA Resource</a>
+                        <a href="https://www.justice.gov/opa" target="_blank" class="resource-link">Press Releases</a>
+                        <a href="https://www.justice.gov/criminal-fraud/types-conduct/fcpa" target="_blank" class="resource-link">FCPA Guidance</a>
+                    </div>
+                </div>
+
+                <!-- SEC Enforcement -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">📋</div>
+                    <h3>SEC Enforcement & Compliance News</h3>
+                    <p>SEC enforcement actions, settlements, and compliance alerts. Track financial crimes, insider trading, and securities fraud cases affecting your industry.</p>
+                    <div class="resource-links">
+                        <a href="https://www.sec.gov/litigation/litreleases.shtml" target="_blank" class="resource-link">Litigation Releases</a>
+                        <a href="https://www.sec.gov/news/pressrelease" target="_blank" class="resource-link">Press Releases</a>
+                        <a href="https://www.sec.gov/enforce" target="_blank" class="resource-link">Enforcement Actions</a>
+                    </div>
+                </div>
+
+                <!-- AML/KYC Standards -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">🏦</div>
+                    <h3>FATF & AML/KYC Standards</h3>
+                    <p>Financial Action Task Force (FATF) recommendations on anti-money laundering and customer due diligence. Global standards for AML compliance programmes.</p>
+                    <div class="resource-links">
+                        <a href="https://www.fatf-gafi.org/" target="_blank" class="resource-link">FATF Official Site</a>
+                        <a href="https://www.fatf-gafi.org/publications/fatfrecommendations.html" target="_blank" class="resource-link">FATF Recommendations</a>
+                        <a href="https://www.fatf-gafi.org/publications/mutualevaluations.html" target="_blank" class="resource-link">Mutual Evaluations</a>
+                    </div>
+                </div>
+
+                <!-- OECD Anti-Corruption -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">🌍</div>
+                    <h3>OECD Anti-Corruption Convention</h3>
+                    <p>OECD Convention on Combating Bribery in International Business Transactions. Multi-country enforcement coordination and best practices.</p>
+                    <div class="resource-links">
+                        <a href="https://www.oecd.org/corruption/anti-bribery/" target="_blank" class="resource-link">OECD Anti-Bribery</a>
+                        <a href="https://www.oecd.org/dataoecd/59/13/2757760.pdf" target="_blank" class="resource-link">Convention Text</a>
+                        <a href="https://www.oecd.org/corruption/anti-bribery/country-monitoring.htm" target="_blank" class="resource-link">Country Reports</a>
+                    </div>
+                </div>
+
+                <!-- UK SFO & Bribery Act -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">🇬🇧</div>
+                    <h3>UK SFO & Bribery Act 2010</h3>
+                    <p>UK Serious Fraud Office enforcement of the Bribery Act. Guidance on UK anti-corruption compliance and corporate liability.</p>
+                    <div class="resource-links">
+                        <a href="https://www.sfo.gov.uk/" target="_blank" class="resource-link">UK SFO</a>
+                        <a href="https://www.justice.gov.uk/offences/bribery-act-2010" target="_blank" class="resource-link">Bribery Act Info</a>
+                        <a href="https://www.justice.gov.uk/downloads/about/ministry-justice/bribery-act-2010-quick-start-guide.pdf" target="_blank" class="resource-link">Quick Start Guide</a>
+                    </div>
+                </div>
+
+                <!-- Regulatory Alerts -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">🚨</div>
+                    <h3>Regulatory Alerts & Updates</h3>
+                    <p>Real-time compliance alerts from major regulators, enforcement trends, and regulatory announcements across APAC and globally.</p>
+                    <div class="resource-links">
+                        <a href="https://www.mas.gov.sg/news" target="_blank" class="resource-link">MAS Singapore</a>
+                        <a href="https://www.fca.org.uk/news" target="_blank" class="resource-link">FCA UK News</a>
+                        <a href="https://www.ssrn.com/" target="_blank" class="resource-link">SSRN Compliance</a>
+                    </div>
+                </div>
+
+                <!-- ESG & Sustainability -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">♻️</div>
+                    <h3>ESG & Sustainability Compliance</h3>
+                    <p>Environmental, Social, and Governance reporting standards including TCFD, GRI, and sustainable finance regulations increasingly important for compliance programmes.</p>
+                    <div class="resource-links">
+                        <a href="https://www.fsb-tcfd.org/" target="_blank" class="resource-link">TCFD Framework</a>
+                        <a href="https://www.globalreporting.org/" target="_blank" class="resource-link">GRI Standards</a>
+                        <a href="https://www.sasb.org/" target="_blank" class="resource-link">SASB Standards</a>
+                    </div>
+                </div>
+
+                <!-- Industry Benchmarking -->
+                <div class="resource-card fade-in stagger">
+                    <div class="resource-icon">📈</div>
+                    <h3>Compliance Benchmarking & Research</h3>
+                    <p>Industry benchmarking studies, compliance maturity frameworks, and research from leading institutions and consulting firms.</p>
+                    <div class="resource-links">
+                        <a href="https://www.complianceweek.com/" target="_blank" class="resource-link">Compliance Week</a>
+                        <a href="https://www.securityforum.org/" target="_blank" class="resource-link">Security Institute</a>
+                        <a href="https://www.ethicsandbusiness.org/" target="_blank" class="resource-link">Ethics Research</a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="resource-newsletter" style="margin-top: 4rem; text-align: center;">
+                <h3 style="color: var(--accent-light); margin-bottom: 1rem;">Stay Updated</h3>
+                <p style="color: var(--text-secondary); margin-bottom: 1.5rem;">Subscribe for compliance alerts and regulatory updates delivered to your inbox</p>
+                <div style="display: flex; gap: 1rem; max-width: 500px; margin: 0 auto;">
+                    <input type="email" placeholder="Your email address" style="flex: 1; padding: 0.75rem 1rem; background: #F5F7FA; border: 1px solid var(--border); border-radius: 6px; color: var(--text-primary);" id="newsletterEmail">
+                    <button class="btn btn-primary" onclick="subscribeNewsletter()" style="padding: 0.75rem 1.5rem;">Subscribe</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact Section -->
+    <section id="contact">
+        <div class="container">
+            <h2>Get in Touch</h2>
+            <div class="contact-wrapper">
+                <div class="contact-info">
+                    <h3 style="font-size: 1.8rem; color: var(--accent-light); margin-bottom: 2rem;">Contact Details</h3>
+                    
+                    <div class="contact-item">
+                        <div class="contact-icon">📍</div>
+                        <div>
+                            <h3>Location</h3>
+                            <p>Singapore</p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">📞</div>
+                        <div>
+                            <h3>Phone</h3>
+                            <p><a href="tel:+6597526712">+65 9752-6712</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">✉️</div>
+                        <div>
+                            <h3>Email</h3>
+                            <p><a href="mailto:kanishk.sharma@gmail.com">kanishk.sharma@gmail.com</a></p>
+                        </div>
+                    </div>
+
+                    <div class="contact-item">
+                        <div class="contact-icon">💼</div>
+                        <div>
+                            <h3>Professional</h3>
+                            <p>Available for consulting engagements, advisory roles, and compliance transformation projects</p>
+                        </div>
+                    </div>
+                </div>
+
+                <form class="contact-form" onsubmit="handleSubmit(event)">
+                    <div class="form-group">
+                        <label for="name">Name</label>
+                        <input type="text" id="name" name="name" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="email">Email</label>
+                        <input type="email" id="email" name="email" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="company">Company</label>
+                        <input type="text" id="company" name="company">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="subject">Subject</label>
+                        <input type="text" id="subject" name="subject" required>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="message">Message</label>
+                        <textarea id="message" name="message" required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem;">Send Message</button>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="container">
+            <p>&copy; 2024 Kanishk Sharma — Compliance Leadership & Consulting. All rights reserved.</p>
+            <p style="margin-top: 0.5rem; font-size: 0.9rem;">Singapore-based | APAC Expert | 20+ Years Experience</p>
+        </div>
+    </footer>
+
+    <script>
+        // Scroll animations
+        const observerOptions = {
+            threshold: 0.1,
+            rootMargin: '0px 0px -100px 0px'
+        };
+
+        const observer = new IntersectionObserver(function(entries) {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('fade-in');
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('.service-card, .competency-item, .experience-card').forEach(el => {
+            observer.observe(el);
+        });
+
+        // Form submission
+        function handleSubmit(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('name').value;
+            const email = document.getElementById('email').value;
+            const company = document.getElementById('company').value;
+            const subject = document.getElementById('subject').value;
+            const message = document.getElementById('message').value;
+
+            // Create mailto link with form data
+            const mailtoLink = `mailto:kanishk.sharma@gmail.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(`From: ${name}\nEmail: ${email}\nCompany: ${company}\n\nMessage:\n${message}`)}`;
+            
+            window.location.href = mailtoLink;
+            
+            // Reset form
+            event.target.reset();
+            alert('Opening email client... Please send the message from your email application.');
+        }
+
+        // Smooth scroll for navigation
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Risk Scoring Calculator - Industry Standards Based
+        function calculateScore() {
+            let score = 0;
+            const questions = ['q1', 'q2', 'q3', 'q4', 'q5', 'q6', 'q7', 'q8', 'q9'];
+            
+            questions.forEach(q => {
+                const selected = document.querySelector(`input[name="${q}"]:checked`);
+                if (selected) {
+                    score += parseInt(selected.value);
+                }
+            });
+
+            // Show result
+            const resultDiv = document.getElementById('scoreResult');
+            const scoreNum = document.getElementById('scoreNumber');
+            const scoreInterpret = document.getElementById('scoreInterpretation');
+            const scoreDetails = document.getElementById('scoreDetails');
+
+            scoreNum.textContent = score;
+
+            // Determine maturity level (out of 27)
+            let maturityLevel, color, details;
+
+            if (score >= 24) {
+                maturityLevel = 'MATURE & EFFECTIVE';
+                color = '#059669';
+                details = `<strong style="color: #059669;">Compliance Excellence Achieved</strong><br>Your compliance programme demonstrates maturity and effectiveness across all key areas. You have strong leadership commitment, robust monitoring systems, and consistent enforcement. Continue advancing with analytics and predictive risk monitoring to maintain competitive advantage.`;
+            } else if (score >= 18) {
+                maturityLevel = 'DEVELOPING PROGRAMME';
+                color = '#EA580C';
+                details = `<strong style="color: #EA580C;">Significant Gaps Remain</strong><br>Your programme addresses core requirements but has material gaps in several areas. Priority improvements needed in: leadership and culture, monitoring systems, third-party management, and corrective measures. Addressing these gaps will strengthen your risk posture and reduce regulatory exposure.`;
+            } else if (score >= 12) {
+                maturityLevel = 'BASIC PROGRAMME';
+                color = '#DC2626';
+                details = `<strong style="color: #DC2626;">Material Compliance Deficiencies</strong><br>Your compliance programme falls short of industry standards in multiple critical areas. Significant gaps exist in standards/procedures, leadership commitment, monitoring, and enforcement. Comprehensive remediation is essential to reduce regulatory risk and protect your organization.`;
+            } else {
+                maturityLevel = 'MINIMAL/INADEQUATE';
+                color = '#991B1B';
+                details = `<strong style="color: #991B1B;">Critical Programme Deficiencies</strong><br>Your organization lacks a mature compliance programme across most key areas. This creates substantial risk exposure. Immediate action required to establish comprehensive compliance infrastructure and governance. Building a strong foundation now is critical for long-term success.`;
+            }
+
+            scoreInterpret.innerHTML = `<span style="color: ${color}; font-size: 1.2rem;">${maturityLevel}</span>`;
+            scoreDetails.innerHTML = details;
+
+            resultDiv.style.display = 'block';
+            resultDiv.scrollIntoView({ behavior: 'smooth', block: 'center' });
+        }
+
+        // Country Data for Trends
+        const countryData = {
+            'JAPAN': {
+                name: 'Japan',
+                cpi: '75',
+                risk: 'LOW RISK',
+                trend: 'Stable',
+                description: 'Japan maintains a strong compliance framework with consistent enforcement and mature governance structures. Regular regulatory updates and high corporate accountability standards. Excellent compliance infrastructure with well-established legal frameworks.'
+            },
+            'SINGAPORE': {
+                name: 'Singapore',
+                cpi: '66',
+                risk: 'LOW RISK',
+                trend: 'Stable',
+                description: 'Singapore offers a robust financial and corporate compliance environment. Strong regulatory oversight, transparent business practices, and world-class governance standards. Regional hub for compliance best practices with high standards of accountability.'
+            },
+            'SKOREA': {
+                name: 'South Korea',
+                cpi: '67',
+                risk: 'LOW RISK',
+                trend: 'Improving',
+                description: 'South Korea has established strong compliance frameworks with increasing corporate governance standards. Regular enforcement actions and evolving regulatory landscape. Demonstrates commitment to anti-corruption efforts with active prosecution initiatives.'
+            },
+            'AUSTRALIA': {
+                name: 'Australia',
+                cpi: '73',
+                risk: 'LOW RISK',
+                trend: 'Stable',
+                description: 'Australia maintains high compliance standards with strong rule of law and transparent governance. Sophisticated regulatory environment with multi-level enforcement. Excellent for business operations with clear compliance expectations.'
+            },
+            'CHINA': {
+                name: 'China',
+                cpi: '42',
+                risk: 'MEDIUM RISK',
+                trend: 'Evolving',
+                description: 'China\'s compliance landscape is rapidly evolving with increasing regulatory focus. Anti-corruption campaigns and strengthened enforcement mechanisms. Data protection regulations (GDPR-equivalent) require careful navigation. Opportunities exist for well-managed compliance programs.'
+            },
+            'THAILAND': {
+                name: 'Thailand',
+                cpi: '42',
+                risk: 'MEDIUM RISK',
+                trend: 'Strengthening',
+                description: 'Thailand\'s regulatory environment is strengthening with focus on anti-corruption and financial compliance. Government initiatives to improve transparency and business conduct. Growing enforcement actions in key sectors.'
+            },
+            'INDIA': {
+                name: 'India',
+                cpi: '39',
+                risk: 'HIGH RISK',
+                trend: 'Developing',
+                description: 'India is building its compliance infrastructure with increasing regulatory momentum. AML/KYC frameworks expanding rapidly with stricter requirements. Significant opportunities for companies establishing robust compliance programs ahead of regulatory tightening.'
+            },
+            'INDONESIA': {
+                name: 'Indonesia',
+                cpi: '34',
+                risk: 'HIGH RISK',
+                trend: 'Developing',
+                description: 'Indonesia offers significant opportunities for compliance-led competitive advantage. Developing regulatory frameworks with increasing enforcement focus. Companies with strong compliance programs can gain market advantage in this growing market.'
+            },
+            'USA': {
+                name: 'United States',
+                cpi: '76',
+                risk: 'LOW RISK',
+                trend: 'Active Enforcement',
+                description: 'USA maintains the highest compliance standards globally with active DOJ enforcement. FCPA remains primary focus with significant penalties. Requires comprehensive compliance programs with Board-level oversight and robust monitoring systems.'
+            },
+            'UK': {
+                name: 'United Kingdom',
+                cpi: '78',
+                risk: 'LOW RISK',
+                trend: 'Active Enforcement',
+                description: 'United Kingdom has strong governance standards and active SFO enforcement under Bribery Act 2010. Stringent compliance requirements for international business. Sophisticated regulatory environment with high expectations for corporate compliance.'
+            },
+            'GERMANY': {
+                name: 'Germany',
+                cpi: '78',
+                risk: 'LOW RISK',
+                trend: 'Strict Standards',
+                description: 'Germany enforces robust anti-corruption laws with active prosecution. Supply Chain Due Diligence Act requires comprehensive compliance programs. Strong regulatory enforcement and high corporate governance standards.'
+            },
+            'BRAZIL': {
+                name: 'Brazil',
+                cpi: '38',
+                risk: 'HIGH RISK',
+                trend: 'Developing',
+                description: 'Brazil\'s compliance environment is developing with increased enforcement focus. Anti-corruption laws being strengthened with new regulations. Significant opportunities for companies building compliance programs in advance of stricter requirements.'
+            }
+        };
+
+        function showCountryTrends(country) {
+            const data = countryData[country];
+            if (!data) return;
+
+            document.getElementById('trendsCountry').textContent = data.name;
+            document.getElementById('trendsCPI').textContent = data.cpi;
+            document.getElementById('trendsRisk').textContent = data.risk;
+            document.getElementById('trendsDesc').innerHTML = '<strong>Trend:</strong> ' + data.trend + '<br><br>' + data.description;
+            
+            document.getElementById('countryTrends').style.display = 'block';
+            document.getElementById('countryTrends').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        function closeCountryTrends() {
+            document.getElementById('countryTrends').style.display = 'none';
+        }
+            'APAC': {
+                title: 'Asia Pacific Region',
+                description: 'Diverse regulatory landscape with significant compliance opportunities',
+                stats: [
+                    { label: 'Countries', value: '8+', detail: 'Major markets covered' },
+                    { label: 'Avg CPI', value: '47', detail: 'Mixed maturity levels' },
+                    { label: 'Risk Level', value: 'MEDIUM', detail: 'High growth potential' }
+                ]
+            },
+            'CHINA': {
+                title: 'China',
+                description: 'Rapidly evolving compliance framework with increasing enforcement',
+                stats: [
+                    { label: 'CPI Score', value: '42', detail: 'Out of 100' },
+                    { label: 'Risk Level', value: 'MEDIUM', detail: 'Emerging standards' },
+                    { label: 'Growth', value: '+25%', detail: 'Enforcement increase' }
+                ]
+            },
+            'JAPAN': {
+                title: 'Japan',
+                description: 'Strong governance and established compliance infrastructure',
+                stats: [
+                    { label: 'CPI Score', value: '75', detail: 'Regional leader' },
+                    { label: 'Risk Level', value: 'LOW', detail: 'Well-established' },
+                    { label: 'Maturity', value: 'HIGH', detail: 'Best-in-class' }
+                ]
+            },
+            'SINGAPORE': {
+                title: 'Singapore',
+                description: 'Robust financial controls and business-friendly regulatory environment',
+                stats: [
+                    { label: 'CPI Score', value: '66', detail: 'Strong performer' },
+                    { label: 'Risk Level', value: 'LOW', detail: 'Stable jurisdiction' },
+                    { label: 'Hub', value: 'YES', detail: 'Regional compliance center' }
+                ]
+            },
+            'INDIA': {
+                title: 'India',
+                description: 'Developing compliance infrastructure with significant regulatory momentum',
+                stats: [
+                    { label: 'CPI Score', value: '39', detail: 'Out of 100' },
+                    { label: 'Risk Level', value: 'HIGH', detail: 'Developing programs' },
+                    { label: 'Opportunity', value: 'LARGE', detail: 'Growing market' }
+                ]
+            },
+            'EUROPE': {
+                title: 'Europe',
+                description: 'Strongest global compliance framework with stringent regulations',
+                stats: [
+                    { label: 'Avg CPI', value: '66+', detail: 'High standards' },
+                    { label: 'Risk Level', value: 'LOW', detail: 'Well-regulated' },
+                    { label: 'Standards', value: 'GLOBAL', detail: 'Export benchmark' }
+                ]
+            },
+            'AMERICAS': {
+                title: 'Americas',
+                description: 'Established compliance standards with mature enforcement mechanisms',
+                stats: [
+                    { label: 'Avg CPI', value: '70+', detail: 'Strong governance' },
+                    { label: 'Risk Level', value: 'LOW', detail: 'Developed markets' },
+                    { label: 'Enforcement', value: 'ACTIVE', detail: 'High scrutiny' }
+                ]
+            },
+            'MEAFRICA': {
+                title: 'Middle East & Africa',
+                description: 'Developing compliance frameworks with emerging regulatory momentum',
+                stats: [
+                    { label: 'Avg CPI', value: '40-45', detail: 'Mixed maturity' },
+                    { label: 'Risk Level', value: 'HIGH', detail: 'Developing' },
+                    { label: 'Growth', value: 'STRONG', detail: 'Increasing focus' }
+                ]
+            }
+        };
+
+        function selectRegion(region) {
+            const data = regionData[region];
+            if (!data) return;
+
+            const detailsPanel = document.getElementById('regionDetails');
+            document.getElementById('regionTitle').textContent = data.title;
+            document.getElementById('regionDescription').textContent = data.description;
+
+            let statsHTML = '';
+            data.stats.forEach(stat => {
+                statsHTML += `
+                    <div class="stat-box">
+                        <div class="stat-label">${stat.label}</div>
+                        <div class="stat-value">${stat.value}</div>
+                        <div class="stat-detail">${stat.detail}</div>
+                    </div>
+                `;
+            });
+            document.getElementById('regionStats').innerHTML = statsHTML;
+            detailsPanel.style.display = 'block';
+        }
+
+        // Switch CPI View
+        function switchCPIView(view) {
+            document.getElementById('chartView').classList.remove('active');
+            document.getElementById('tableView').classList.remove('active');
+            
+            if (view === 'chart') {
+                document.getElementById('chartView').classList.add('active');
+                document.querySelectorAll('.cpi-btn')[0].classList.add('active');
+                document.querySelectorAll('.cpi-btn')[1].classList.remove('active');
+            } else {
+                document.getElementById('tableView').classList.add('active');
+                document.querySelectorAll('.cpi-btn')[0].classList.remove('active');
+                document.querySelectorAll('.cpi-btn')[1].classList.add('active');
+            }
+        }
+
+        // Highlight bars on hover
+        function highlightBar(element) {
+            const rect = element.querySelector('rect');
+            if (rect) {
+                rect.style.opacity = '1';
+            }
+        }
+
+        function unhighlightBar(element) {
+            const rect = element.querySelector('rect');
+            if (rect) {
+                rect.style.opacity = '0.7';
+            }
+        }
+
+        // Newsletter Subscription
+        function subscribeNewsletter() {
+            const email = document.getElementById('newsletterEmail').value;
+            if (!email) {
+                alert('Please enter your email address');
+                return;
+            }
+
+            if (!email.match(/^[^\s@]+@[^\s@]+\.[^\s@]+$/)) {
+                alert('Please enter a valid email address');
+                return;
+            }
+
+            const mailtoLink = `mailto:kanishk.sharma@gmail.com?subject=Compliance%20Newsletter%20Subscription&body=${encodeURIComponent(`I would like to subscribe to compliance alerts and regulatory updates.\n\nEmail: ${email}`)}`;
+            window.location.href = mailtoLink;
+            
+            alert('Thank you for your interest! Please confirm your subscription in the email that opens.');
+            document.getElementById('newsletterEmail').value = '';
+        }
+    </script>
+</body>
+</html>
